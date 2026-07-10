@@ -81,6 +81,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(196, 101, 74, 0.35); }
 .btn-primary:hover { background: var(--accent-dark); }
 .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
@@ -235,6 +236,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
 textarea.detail-input { resize: vertical; min-height: 70px; }
 
 /* Review sheet stars */
+.kg-hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.kg-hint.bad { color: #b3452c; font-weight: 700; }
+
 .star-pick { display: flex; gap: 6px; }
 .star-pick button { background: none; border: none; font-size: 1.7rem; color: #d9c8b8; padding: 2px; }
 .star-pick button.on { color: #e8a13c; }

@@ -22,6 +22,7 @@ const clientData = {
     name: p.name,
     description: p.description,
     hasFlavors: p.hasFlavors,
+    perKgPrice: p.perKgPrice ?? null,
     options: p.options,
     imageUrl: `${base}/images/products/${p.image}`,
   })),
@@ -31,10 +32,10 @@ const clientData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Whisk Bakes · Homemade cakes, brownies and jar cakes</title>
+    <title>Whisks & Bakes · Homemade cakes, brownies and jar cakes</title>
     <meta
       name="description"
-      content="Whisk Bakes: small-batch homemade cakes, brownies, jar cakes and more, baked fresh to order. Order on WhatsApp."
+      content="Whisks & Bakes: small-batch homemade cakes, brownies, jar cakes and more, baked fresh to order. Order on WhatsApp."
     />
     <link rel="icon" href={`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,11 +75,18 @@ const clientData = {
         </div>
         <p class="opt-label">Size</p>
         <div class="chips" id="ps-options"></div>
+        <div id="ps-custom-block" style="display: none;">
+          <p class="opt-label">Your weight, your way</p>
+          <input class="detail-input" id="ps-custom-kg" type="number" inputmode="decimal" min="1.5" max="10" step="0.5" placeholder="e.g. 2, 2.5, 3 (kg)" />
+          <p class="kg-hint" id="ps-custom-hint">From 1.5 to 10 kg, in half-kilo steps.</p>
+        </div>
         <p class="opt-label">Preference</p>
         <div class="chips" id="ps-egg">
           <button class="chip" data-egg="With egg" aria-pressed="true">With egg</button>
           <button class="chip" data-egg="Eggless" aria-pressed="false">Eggless</button>
         </div>
+        <p class="opt-label">Notes for the baker (optional)</p>
+        <textarea class="detail-input" id="ps-note" rows="2" placeholder="Allergies, extra chocolatey, less sweet, fudgier..."></textarea>
         <div class="qty-row">
           <div class="qty">
             <button id="ps-minus" aria-label="Less">−</button>

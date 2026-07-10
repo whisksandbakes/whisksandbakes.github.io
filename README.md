@@ -1,6 +1,6 @@
-# Whisk Bakes
+# Whisks & Bakes
 
-Static site for Whisk Bakes, a home bakery. Built with Astro, hosted on GitHub Pages,
+Static site for Whisks & Bakes, a home bakery. Built with Astro, hosted on GitHub Pages,
 orders and reviews arrive on WhatsApp. Design decisions live in [design.md](design.md).
 
 ## Everyday edits (no code knowledge needed)
@@ -21,6 +21,10 @@ and the site redeploys automatically.
 1. In `src/data/products.json`, copy an existing block inside `"products"` and edit it.
    `id` must be unique. `hasFlavors: true` shows the flavor picker.
    `options` are the size/price choices shown as chips.
+   `perKgPrice` (kg products only) enables the "More than 1 kg" typed weight:
+   customers can enter 1.5 to 10 kg in half-kilo steps, charged at that rate per kg.
+   Every product sheet also has a free-text "Notes for the baker" field
+   (allergies, extra chocolatey, less sweet...) that rides along in the WhatsApp order.
 2. Add `public/images/products/<id>.jpg` (roughly 900px wide, landscape).
 3. Commit and push.
 

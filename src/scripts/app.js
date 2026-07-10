@@ -37,7 +37,10 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- Product sheet ---------- */
-let sel = null; // { product, flavor, optionIdx, egg, qty }
+let sel = null; // { product, flavor, optionIdx, custom, customKg, egg, qty }
+
+const CUSTOM_CHIP = 'More than 1 kg';
+const validKg = (v) => Number.isFinite(v) && v >= 1.5 && v <= 10 && Math.round(v * 2) === v * 2;
 
 function chipRow(container, labels, current, onPick) {
   container.innerHTML = '';
@@ -55,16 +58,32 @@ function chipRow(container, labels, current, onPick) {
   });
 }
 
+function unitPrice() {
+  if (sel.custom) return validKg(sel.customKg) ? sel.product.perKgPrice * sel.customKg : null;
+  return sel.product.options[sel.optionIdx].price;
+}
+
 function refreshPrice() {
-  const price = sel.product.options[sel.optionIdx].price * sel.qty;
-  $('#ps-price').textContent = inr(price);
+  const unit = unitPrice();
+  $('#ps-price').textContent = unit === null ? '—' : inr(unit * sel.qty);
   $('#ps-qty').textContent = sel.qty;
+  $('#ps-add').disabled = unit === null;
+  const hint = $('#ps-custom-hint');
+  hint.classList.toggle('bad', sel.custom && sel.customKg !== null && !validKg(sel.customKg));
 }
 
 function openProduct(id) {
   const product = DATA.products.find((p) => p.id === id);
   if (!product) return;
-  sel = { product, flavor: product.hasFlavors ? DATA.flavors[0] : null, optionIdx: 0, egg: 'With egg', qty: 1 };
+  sel = {
+    product,
+    flavor: product.hasFlavors ? DATA.flavors[0] : null,
+    optionIdx: 0,
+    custom: false,
+    customKg: null,
+    egg: 'With egg',
+    qty: 1,
+  };
 
   $('#ps-img').src = product.imageUrl;
   $('#ps-img').alt = product.name;
@@ -79,12 +98,18 @@ function openProduct(id) {
     flavorBlock.style.display = 'none';
   }
 
-  chipRow($('#ps-options'), product.options.map((o) => `${o.label} · ${inr(o.price)}`),
-    `${product.options[0].label} · ${inr(product.options[0].price)}`,
-    (label) => {
-      sel.optionIdx = product.options.findIndex((o) => label.startsWith(o.label + ' '));
-      refreshPrice();
-    });
+  const sizeLabels = product.options.map((o) => `${o.label} · ${inr(o.price)}`);
+  if (product.perKgPrice) sizeLabels.push(CUSTOM_CHIP);
+  chipRow($('#ps-options'), sizeLabels, sizeLabels[0], (label) => {
+    sel.custom = label === CUSTOM_CHIP;
+    if (!sel.custom) sel.optionIdx = product.options.findIndex((o) => label.startsWith(o.label + ' '));
+    $('#ps-custom-block').style.display = sel.custom ? '' : 'none';
+    if (sel.custom) $('#ps-custom-kg').focus();
+    refreshPrice();
+  });
+  $('#ps-custom-block').style.display = 'none';
+  $('#ps-custom-kg').value = '';
+  $('#ps-note').value = '';
 
   $$('#ps-egg .chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.egg === sel.egg)));
   refreshPrice();
@@ -109,15 +134,21 @@ $('#ps-plus').addEventListener('click', () => {
   sel.qty = Math.min(20, sel.qty + 1);
   refreshPrice();
 });
+$('#ps-custom-kg').addEventListener('input', (e) => {
+  sel.customKg = e.target.value === '' ? null : Number(e.target.value);
+  refreshPrice();
+});
 $('#ps-add').addEventListener('click', () => {
-  const o = sel.product.options[sel.optionIdx];
+  const unit = unitPrice();
+  if (unit === null) return;
   box.push({
     name: sel.product.name,
     flavor: sel.flavor,
-    size: o.label,
+    size: sel.custom ? `${sel.customKg} kg` : sel.product.options[sel.optionIdx].label,
     egg: sel.egg,
     qty: sel.qty,
-    price: o.price * sel.qty,
+    price: unit * sel.qty,
+    note: $('#ps-note').value.trim() || null,
   });
   saveBox();
   refreshPill();
@@ -134,7 +165,9 @@ function renderBox() {
   box.forEach((it, i) => {
     const div = document.createElement('div');
     div.className = 'box-item';
-    const meta = [it.flavor, it.size, it.egg, it.qty > 1 ? `× ${it.qty}` : null].filter(Boolean).join(' · ');
+    const meta = [it.flavor, it.size, it.egg, it.qty > 1 ? `× ${it.qty}` : null, it.note ? `“${it.note}”` : null]
+      .filter(Boolean)
+      .join(' · ');
     div.innerHTML = `<div><strong>${it.name}</strong><div class="meta"></div></div>
       <span class="price">${inr(it.price)}</span>
       <button class="rm" aria-label="Remove">✕</button>`;
@@ -187,7 +220,8 @@ $('#send-order').addEventListener('click', () => {
 
   const lines = box.map((it) => {
     const meta = [it.flavor, it.size, it.egg].filter(Boolean).join(', ');
-    return `• ${it.name} (${meta}) × ${it.qty} — ${inr(it.price)}`;
+    const line = `• ${it.name} (${meta}) × ${it.qty} — ${inr(it.price)}`;
+    return it.note ? `${line}\n   Note: ${it.note}` : line;
   });
   const total = box.reduce((s, it) => s + it.price, 0);
   const msg = [

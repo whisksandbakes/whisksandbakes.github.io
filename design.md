@@ -1,4 +1,4 @@
-# Whisk Bakes — Design Decisions
+# Whisks & Bakes — Design Decisions
 
 Site for a professional homebaker (Instagram: https://www.instagram.com/whisks.bakes/).
 Decisions agreed on 2026-07-09.
@@ -51,6 +51,15 @@ Ferrero Rocher, Rasmalai, Chocolate, Choco truffle, Strawberry, Blueberry, Pinea
 ## Photos
 - Free-license food photos (or styled placeholders) shipped now; replacing a photo = drop a file
   with the same name into `public/images/products/`.
+
+## Changes agreed 2026-07-09 (round 2)
+- Brand name is "Whisks & Bakes" (was "Whisk Bakes").
+- Kg products accept custom weights above 1 kg: typed input, validated to
+  1.5-10 kg in 0.5 steps, priced at `perKgPrice` x weight (`perKgPrice` per
+  product in products.json, placeholder = the 1 kg price until real rates come).
+- Every product sheet has an optional free-text "Notes for the baker" field
+  (allergies, texture/sweetness preferences). Shown in the box and included
+  per item in the WhatsApp order message.
 
 ## Open items
 - Real prices (edit `products.json`)
