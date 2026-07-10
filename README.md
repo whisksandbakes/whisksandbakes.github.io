@@ -53,16 +53,17 @@ When ready: set `upiId` in `src/data/site.json`, then add a `upi://pay?pa=<upiId
 
 ```sh
 npm install
-npm run dev       # local preview at http://localhost:4321/whisk-bakes
+npm run dev       # local preview at http://localhost:4321
 npm run build     # production build into dist/
 ```
 
 ## Deployment (GitHub Pages)
 
-1. Create a GitHub repo named `whisk-bakes`, push this folder to `main`.
-2. Repo Settings → Pages → Source: **GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/deploy.yml` and publishes to
-   `https://<username>.github.io/whisk-bakes`.
+Hosted from the `whisksandbakes` GitHub account as a user site:
+repo `whisksandbakes.github.io`, published at https://whisksandbakes.github.io.
+
+1. Repo Settings → Pages → Source: **GitHub Actions** (one-time).
+2. Every push to `main` runs `.github/workflows/deploy.yml` and publishes the site.
 
 If the repo name or hosting changes, update `site`/`base` in `astro.config.mjs`.
 

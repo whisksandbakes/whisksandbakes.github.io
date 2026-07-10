@@ -4,7 +4,9 @@ Site for a professional homebaker (Instagram: https://www.instagram.com/whisks.b
 Decisions agreed on 2026-07-09.
 
 ## Hosting and deployment
-- GitHub Pages (free), at `<username>.github.io/whisk-bakes` for now. Custom domain possible later.
+- GitHub Pages (free), dedicated account `whisksandbakes`, user-site repo
+  `whisksandbakes.github.io`, published at https://whisksandbakes.github.io (decided 2026-07-10).
+- Custom domain possible later: only `site` in astro.config.mjs changes.
 - GitHub Actions workflow builds and deploys on every push to main.
 
 ## Stack

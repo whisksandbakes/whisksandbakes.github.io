@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// site/base are set for GitHub Pages project hosting.
-// If you later move to a custom domain, set base to '/' and site to the domain.
+// User site: repo "whisksandbakes.github.io", served at the domain root.
+// If a custom domain is added later, only `site` needs to change.
 export default defineConfig({
-  site: 'https://monishver.github.io',
-  base: '/whisk-bakes',
+  site: 'https://whisksandbakes.github.io',
+  base: '/',
 });
