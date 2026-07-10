@@ -1,0 +1,153 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import catalog from '../data/products.json';
+import reviewsData from '../data/reviews.json';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Menu from '../components/Menu.astro';
+import About from '../components/About.astro';
+import Reviews from '../components/Reviews.astro';
+import Footer from '../components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Everything the client script needs, embedded as JSON.
+const clientData = {
+  whatsapp: site.whatsappNumber,
+  siteName: site.name,
+  flavors: catalog.flavors,
+  products: catalog.products.map((p) => ({
+    id: p.id,
+    name: p.name,
+    description: p.description,
+    hasFlavors: p.hasFlavors,
+    options: p.options,
+    imageUrl: `${base}/images/products/${p.image}`,
+  })),
+};
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Whisk Bakes · Homemade cakes, brownies and jar cakes</title>
+    <meta
+      name="description"
+      content="Whisk Bakes: small-batch homemade cakes, brownies, jar cakes and more, baked fresh to order. Order on WhatsApp."
+    />
+    <link rel="icon" href={`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Header site={site} />
+    <main>
+      <Hero site={site} base={base} />
+      <Menu products={catalog.products} base={base} />
+      <About site={site} base={base} />
+      <Reviews reviews={reviewsData.reviews} />
+    </main>
+    <Footer site={site} />
+
+    <!-- Floating "your box" pill -->
+    <button class="box-pill" id="box-pill">
+      🧺 Your box <span class="count" id="box-count">0</span>
+    </button>
+
+    <!-- Product sheet -->
+    <div class="sheet" id="product-sheet" role="dialog" aria-modal="true" aria-label="Choose your bake">
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet-panel">
+        <div class="sheet-grab"></div>
+        <button class="sheet-close" data-close aria-label="Close">✕</button>
+        <div class="sheet-img"><img id="ps-img" src="" alt="" /></div>
+        <h3 id="ps-name"></h3>
+        <p class="desc" id="ps-desc"></p>
+        <div id="ps-flavor-block">
+          <p class="opt-label">Flavor</p>
+          <div class="chips" id="ps-flavors"></div>
+        </div>
+        <p class="opt-label">Size</p>
+        <div class="chips" id="ps-options"></div>
+        <p class="opt-label">Preference</p>
+        <div class="chips" id="ps-egg">
+          <button class="chip" data-egg="With egg" aria-pressed="true">With egg</button>
+          <button class="chip" data-egg="Eggless" aria-pressed="false">Eggless</button>
+        </div>
+        <div class="qty-row">
+          <div class="qty">
+            <button id="ps-minus" aria-label="Less">−</button>
+            <span class="n" id="ps-qty">1</span>
+            <button id="ps-plus" aria-label="More">+</button>
+          </div>
+          <span class="sheet-price" id="ps-price"></span>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-primary" id="ps-add">Add to my box 🧺</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box drawer -->
+    <div class="sheet" id="box-sheet" role="dialog" aria-modal="true" aria-label="Your box">
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet-panel">
+        <div class="sheet-grab"></div>
+        <button class="sheet-close" data-close aria-label="Close">✕</button>
+        <h3>Your box 🧺</h3>
+        <p class="desc">Almost there. A few small details and it is on its way.</p>
+        <div class="box-items" id="box-items"></div>
+        <div class="box-total" id="box-total-row"><span>Total</span><span id="box-total"></span></div>
+        <div id="box-details">
+          <p class="opt-label">Your name</p>
+          <input class="detail-input" id="od-name" type="text" placeholder="Who is this treat for?" autocomplete="name" />
+          <p class="opt-label">When do you need it?</p>
+          <input class="detail-input" id="od-date" type="date" />
+          <p class="opt-label">Getting it to you</p>
+          <div class="chips" id="od-mode">
+            <button class="chip" data-mode="Pickup" aria-pressed="true">I will pick up</button>
+            <button class="chip" data-mode="Delivery" aria-pressed="false">Deliver to me</button>
+          </div>
+          <p class="opt-label">Message on the cake (optional)</p>
+          <input class="detail-input" id="od-msg" type="text" placeholder="e.g. Happy Birthday Amma!" />
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-primary" id="send-order">Send order on WhatsApp 💬</button>
+        </div>
+        <p class="note">Opens WhatsApp with your order written out. Nothing is sent until you press send there.</p>
+      </div>
+    </div>
+
+    <!-- Review sheet -->
+    <div class="sheet" id="review-sheet" role="dialog" aria-modal="true" aria-label="Share your experience">
+      <div class="sheet-backdrop" data-close></div>
+      <div class="sheet-panel">
+        <div class="sheet-grab"></div>
+        <button class="sheet-close" data-close aria-label="Close">✕</button>
+        <h3>Share your experience ♡</h3>
+        <p class="desc">Tasted something you loved? Tell us, it makes our day.</p>
+        <p class="opt-label">Your rating</p>
+        <div class="star-pick" id="rv-stars">
+          <button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button>
+        </div>
+        <p class="opt-label">Your words</p>
+        <textarea class="detail-input" id="rv-text" placeholder="What did you order? How was it?"></textarea>
+        <p class="opt-label">Your name</p>
+        <input class="detail-input" id="rv-name" type="text" placeholder="So we know who to thank" />
+        <div class="sheet-actions">
+          <button class="btn btn-primary" id="send-review">Send review on WhatsApp 💬</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="application/json" id="wb-data" set:html={JSON.stringify(clientData)} />
+    <script>
+      import '../scripts/app.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+---
+const { reviews } = Astro.props;
+const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+---
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <h2>Sweet words</h2>
+      <p>From the people who tasted it first.</p>
+    </div>
+    <div class="reviews-grid">
+      {reviews.map((r) => (
+        <div class="review">
+          <span class="stars" aria-label={`${r.rating} out of 5 stars`}>{stars(r.rating)}</span>
+          <p>“{r.text}”</p>
+          <span class="who">{r.name}</span>
+        </div>
+      ))}
+    </div>
+    <div class="reviews-cta">
+      <button class="btn btn-ghost" id="open-review">Share your experience ♡</button>
+    </div>
+  </div>
+</section>

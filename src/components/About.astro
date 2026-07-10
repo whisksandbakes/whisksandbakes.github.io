@@ -1,0 +1,15 @@
+---
+const { site, base } = Astro.props;
+---
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-img">
+      <img src={`${base}/images/products/hero.jpg`} alt="The baker's hands holding a finished cake" loading="lazy" />
+    </div>
+    <div>
+      <h2>Meet the baker</h2>
+      <p class="bio">{site.bio}</p>
+      <p class="signoff">— Whisk Bakes, from my kitchen to yours</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+const { site } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <p><strong>Whisk Bakes</strong> · homemade, small-batch, made to order</p>
+    <div class="links">
+      <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <small>© {year} Whisk Bakes. Baked with ❤ at home.</small>
+  </div>
+</footer>

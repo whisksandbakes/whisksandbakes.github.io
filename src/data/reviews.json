@@ -1,0 +1,20 @@
+{
+  "_howto": "SAMPLE reviews below, replace with real ones before sharing the link. New reviews arrive on WhatsApp; to publish one, copy it here (newest first) and push.",
+  "reviews": [
+    {
+      "name": "Sample: Priya",
+      "rating": 5,
+      "text": "Ordered the choco truffle cream cake for my daughter's birthday. It was fresh, not too sweet, and the finish was beautiful. Everyone asked where it was from!"
+    },
+    {
+      "name": "Sample: Arjun",
+      "rating": 5,
+      "text": "The brownies are dangerously good. Fudgy inside with that perfect crackly top. Box of six did not survive the evening."
+    },
+    {
+      "name": "Sample: Meera",
+      "rating": 4,
+      "text": "Jar cakes were a hit at our office party. Loved the rasmalai flavor, tasted homemade in the best way."
+    }
+  ]
+}

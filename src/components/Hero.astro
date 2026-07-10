@@ -1,0 +1,18 @@
+---
+const { site, base } = Astro.props;
+---
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <h1>Freshly baked, <em>made with love</em>, delivered to your day.</h1>
+      <p class="sub">{site.tagline}. Browse the menu, build your box, and send your order straight to us on WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#menu">Browse the menu 🧁</a>
+        <a class="btn btn-ghost" href="#about">Meet the baker</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src={`${base}/images/products/hero.jpg`} alt="A homemade cake held with care" fetchpriority="high" />
+    </div>
+  </div>
+</section>

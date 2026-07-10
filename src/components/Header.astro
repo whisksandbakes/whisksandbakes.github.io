@@ -1,0 +1,14 @@
+---
+const { site } = Astro.props;
+---
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#top">Whisk<span>.</span>Bakes</a>
+    <nav class="nav">
+      <a href="#menu">Menu</a>
+      <a href="#about" class="hide-sm">Our story</a>
+      <a href="#reviews" class="hide-sm">Reviews</a>
+      <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</header>

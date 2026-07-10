@@ -1,0 +1,31 @@
+---
+const { products, base } = Astro.props;
+const inr = (n) => '₹' + n.toLocaleString('en-IN');
+const fromPrice = (p) => Math.min(...p.options.map((o) => o.price));
+---
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <h2>The Menu</h2>
+      <p>Everything is baked fresh to order. Tap anything to build your box.</p>
+    </div>
+    <div class="menu-grid">
+      {products.map((p) => (
+        <button class="card" data-product={p.id} aria-label={`Order ${p.name}`}>
+          <div class="card-img">
+            <img src={`${base}/images/products/${p.image}`} alt={p.name} loading="lazy" />
+            {p.tag && <span class="card-tag">{p.tag}</span>}
+          </div>
+          <div class="card-body">
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+            <div class="card-foot">
+              <span class="card-price"><small>from</small> {inr(fromPrice(p))}</span>
+              <span class="card-add">+ Add</span>
+            </div>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+{
+  "_howto": "Each entry below is one card on the site. To add a product: copy a block, give it a unique id, drop <id>.jpg into public/images/products/, push. To remove: delete the block. Prices are PLACEHOLDERS, edit before sharing the link.",
+  "flavors": [
+    "Butterscotch",
+    "Black forest",
+    "White forest",
+    "Nutty bubble",
+    "Rosemilk",
+    "Pistachio",
+    "Ferrero Rocher",
+    "Rasmalai",
+    "Chocolate",
+    "Choco truffle",
+    "Strawberry",
+    "Blueberry",
+    "Pineapple",
+    "Mango"
+  ],
+  "products": [
+    {
+      "id": "cream-cake",
+      "name": "Cream Cake",
+      "tag": "Pick your flavor",
+      "description": "Soft sponge layered with fresh cream, made to order in the flavor you love.",
+      "image": "cream-cake.jpg",
+      "hasFlavors": true,
+      "options": [
+        { "label": "0.5 kg", "price": 550 },
+        { "label": "1 kg", "price": 1000 }
+      ]
+    },
+    {
+      "id": "jar-cake",
+      "name": "Jar Cakes",
+      "tag": "Pick your flavor",
+      "description": "Layered cake, cream and crunch in a jar. Little jars of joy, easy to gift.",
+      "image": "jar-cake.jpg",
+      "hasFlavors": true,
+      "options": [
+        { "label": "1 jar", "price": 150 },
+        { "label": "Box of 4", "price": 550 }
+      ]
+    },
+    {
+      "id": "brownie",
+      "name": "Fudgy Brownie",
+      "tag": "Bestseller",
+      "description": "Dense, fudgy, crackly-topped brownies with a generous hit of chocolate.",
+      "image": "brownie.jpg",
+      "hasFlavors": false,
+      "options": [
+        { "label": "1 piece", "price": 90 },
+        { "label": "Box of 6", "price": 480 }
+      ]
+    },
+    {
+      "id": "tres-leches",
+      "name": "Tres Leches Cake",
+      "tag": "",
+      "description": "Sponge soaked in three milks, topped with a cloud of fresh cream.",
+      "image": "tres-leches.jpg",
+      "hasFlavors": false,
+      "options": [
+        { "label": "0.5 kg", "price": 600 },
+        { "label": "1 kg", "price": 1100 }
+      ]
+    },
+    {
+      "id": "dream-cake",
+      "name": "Dream Cake",
+      "tag": "",
+      "description": "Silky chocolate layers under a glossy ganache. The one you dream about later.",
+      "image": "dream-cake.jpg",
+      "hasFlavors": false,
+      "options": [
+        { "label": "0.5 kg", "price": 650 },
+        { "label": "1 kg", "price": 1200 }
+      ]
+    },
+    {
+      "id": "vancho-cake",
+      "name": "Vancho Cake",
+      "tag": "",
+      "description": "The classic vanilla-chocolate pairing, layered and finished with a drip.",
+      "image": "vancho-cake.jpg",
+      "hasFlavors": false,
+      "options": [
+        { "label": "0.5 kg", "price": 600 },
+        { "label": "1 kg", "price": 1100 }
+      ]
+    },
+    {
+      "id": "red-velvet",
+      "name": "Red Velvet",
+      "tag": "",
+      "description": "Velvety cocoa sponge with classic cream cheese frosting.",
+      "image": "red-velvet.jpg",
+      "hasFlavors": false,
+      "options": [
+        { "label": "0.5 kg", "price": 650 },
+        { "label": "1 kg", "price": 1200 }
+      ]
+    }
+  ]
+}
