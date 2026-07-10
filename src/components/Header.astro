@@ -1,9 +1,12 @@
 ---
-const { site } = Astro.props;
+const { site, base } = Astro.props;
 ---
 <header class="header">
   <div class="header-inner">
-    <a class="brand" href="#top">Whisks <span>&amp;</span> Bakes</a>
+    <a class="brand" href="#top">
+      <img class="brand-logo" src={`${base}/images/logo.jpg`} alt="" width="38" height="38" />
+      Whisks <span>&amp;</span> Bakes
+    </a>
     <nav class="nav">
       <a href="#menu">Menu</a>
       <a href="#about" class="hide-sm">Our story</a>

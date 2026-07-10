@@ -1,9 +1,10 @@
 ---
-const { site } = Astro.props;
+const { site, base } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container">
+    <img class="footer-logo" src={`${base}/images/logo.jpg`} alt="Whisks & Bakes logo" width="90" height="90" loading="lazy" />
     <p><strong>Whisks &amp; Bakes</strong> · homemade, small-batch, made to order</p>
     <div class="links">
       <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>

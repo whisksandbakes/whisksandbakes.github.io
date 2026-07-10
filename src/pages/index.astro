@@ -37,7 +37,11 @@ const clientData = {
       name="description"
       content="Whisks & Bakes: small-batch homemade cakes, brownies, jar cakes and more, baked fresh to order. Order on WhatsApp."
     />
-    <link rel="icon" href={`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>`} />
+    <link rel="icon" type="image/png" href={`${base}/images/favicon.png`} />
+    <meta property="og:title" content="Whisks & Bakes" />
+    <meta property="og:description" content="Home baked with love. Cakes, brownies and jar cakes, baked fresh to order." />
+    <meta property="og:image" content={new URL(`${base}/images/logo.jpg`, Astro.site)} />
+    <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -46,14 +50,14 @@ const clientData = {
     />
   </head>
   <body>
-    <Header site={site} />
+    <Header site={site} base={base} />
     <main>
       <Hero site={site} base={base} />
       <Menu products={catalog.products} base={base} />
       <About site={site} base={base} />
       <Reviews reviews={reviewsData.reviews} />
     </main>
-    <Footer site={site} />
+    <Footer site={site} base={base} />
 
     <!-- Floating "your box" pill -->
     <button class="box-pill" id="box-pill">
